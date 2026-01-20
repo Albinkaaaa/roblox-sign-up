@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login to Roblox</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    height: 100vh;
+    background: #2a2d33;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    height: 46px;
+    background: #2c2f38; /* графіт + темно-синій */
+    display: flex;
+    align-items: center;
+    padding: 0 28px;
+    gap: 56px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+}
+
+/* ===== ROBLOX LOGO ===== */
+.roblox-logo {
+    width: 26px;
+    height: 26px;
+    background: #ffffff;
+    transform: rotate(24deg); /* ще трішки лівіше */
+    position: relative;
+    flex-shrink: 0;
+}
+
+.roblox-logo::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #2c2f38;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* ===== NAV ITEMS ===== */
+.nav-item {
+    font-size: 16px; /* більші надписи */
+    font-weight: 600;
+    color: #e6e8ee;
+    cursor: pointer;
+    letter-spacing: 0.6px;
+}
+
+.nav-item:hover {
+    color: #ffffff;
+}
+
+/* ===== SEARCH ===== */
+.search {
+    display: flex;
+    align-items: center;
+    background: #363a46;
+    padding: 6px 16px;
+    border-radius: 8px;
+    width: 400px; /* трішки довше */
+}
+
+.search svg {
+    width: 20px; /* більша лупа */
+    height: 20px;
+    fill: #f0f2f6;
+    margin-right: 10px;
+}
+
+.search input {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 14px;
+    width: 100%;
+}
+
+.search input::placeholder {
+    color: #f0f2f6;
+}
+
+/* ===== SIGN UP ===== */
+.signup {
+    margin-left: auto;
+    background: #2f6bff;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ===== CENTER ===== */
+.wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== LOGIN BOX ===== */
+.login-box {
+    width: 350px;              /* вужча */
+    min-height: 440px;         /* довша вертикально */
+    background: #2c2f38;       /* графіт + синій */
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.8);
+}
+
+/* ===== TITLE ===== */
+.login-box h1 {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 22px;
+    text-align: center;
+}
+
+/* ===== INPUTS ===== */
+.login-box input {
+    width: 100%;
+    padding: 9px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    border: 1px solid #515663;
+    background: #1f222a;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.login-box input::placeholder {
+    color: #b8bcc7;
+}
+
+/* ===== BUTTONS ===== */
+.login-btn {
+    width: 100%;
+    padding: 9px;
+    background: #3a3e4c;
+    border: 1px solid #5f6575;
+    border-radius: 6px;
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 14px;
+}
+
+.login-btn:hover {
+    background: #454a5a;
+}
+
+.link {
+    text-align: center;
+    font-size: 13px;
+    color: #d0d3dc;
+    margin-bottom: 30px;
+    cursor: pointer;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+.alt-btn {
+    width: 100%;
+    padding: 9px;
+    background: #3a3e4c;
+    border: 1px solid #5f6575;
+    border-radius: 6px;
+    color: #ffffff;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.footer-text {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 26px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="roblox-logo"></div>
+
+    <div class="nav-item">Charts</div>
+    <div class="nav-item">Marketplace</div>
+    <div class="nav-item">Create</div>
+    <div class="nav-item">Robux</div>
+
+    <div class="search">
+        <svg viewBox="0 0 24 24">
+            <path d="M21 20l-5.6-5.6a7 7 0 1 0-1.4 1.4L20 21zM10 16a6 6 0 1 1 0-12 6 6 0 0 1 0 12z"/>
+        </svg>
+        <input type="text" placeholder="Search">
+    </div>
+
+    <div class="signup">Sign Up</div>
+</div>
+
+<!-- LOGIN -->
+<div class="wrapper">
+    <div class="login-box">
+        <h1>Login to Roblox</h1>
+
+        <input type="text" placeholder="Username/Email/Phone">
+        <input type="password" placeholder="Password">
+
+        <button class="login-btn">Log In</button>
+
+        <div class="link">Forgot Password or Username?</div>
+
+        <button class="alt-btn">Email Me a One-Time Code</button>
+        <button class="alt-btn">Quick Sign-In</button>
+
+        <div class="footer-text">
+            Don't have an account? <span class="link">Sign Up</span>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
